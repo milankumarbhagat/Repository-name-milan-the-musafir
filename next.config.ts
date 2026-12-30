@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [{ source: '/newyear', destination: '/newyear/index.html' }];
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Use aggressive caching only in production; disable in development
