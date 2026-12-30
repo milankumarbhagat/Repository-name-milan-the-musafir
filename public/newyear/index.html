@@ -18,26 +18,36 @@
 [hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:var(--bg);color:#fff6e6;color-scheme:light;font:17px/1.5 Mukta,system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Yatra One",Mukta,serif;font-weight:400;line-height:1.1;margin:0}
-h1{font-size:clamp(32px,6vw,46px)}h2{font-size:24px}
+h1{font-size:clamp(24px,3vw,32px)}h2{font-size:24px}
 button,.btn{font:600 17px/1.2 Mukta,sans-serif;min-height:48px;padding:12px 18px;border:0;border-radius:10px;background:var(--red);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
 button.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #1d243355}
 #wa{background:#1da851}.ico{width:58px;height:58px;flex:none;padding:0;border-radius:50%}.ico svg{width:30px;height:30px}#img svg,#copy svg{width:26px;height:26px}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-#make{max-width:1060px;margin:auto;padding:28px 16px 48px;display:grid;gap:24px}
-#make header p{margin:8px 0 0;max-width:56ch}
+#make{max-width:1060px;margin:auto;padding:16px 16px 40px;display:grid;gap:16px}
+@media(max-width:819px){#make{padding-top:12px;gap:4px}#make header{text-align:center}#saved{margin-top:16px}}
 .cols{display:grid;gap:24px;align-items:start}
 @media(min-width:820px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,420px)}.pv{position:sticky;top:20px}}
 /* phones: the card stays in view above the form */
 @media(max-width:819px){html{scroll-padding-top:calc(clamp(150px,36svh,300px) + 28px)}.cols{display:flex;flex-direction:column;align-items:stretch}.pv{display:contents!important}
-.stick{order:-1;position:sticky;top:var(--vt,0px);z-index:2;margin:0 -16px;padding:10px 16px 12px;background:var(--bg);box-shadow:0 8px 14px -8px #0008}.stick #pic{width:auto;height:clamp(150px,36svh,300px);aspect-ratio:4/5;margin:auto;border-radius:10px}}
+.stick{order:-1;position:sticky;top:var(--vt,0px);z-index:2;margin:0 -16px;padding:10px 16px 12px;background:var(--bg);box-shadow:0 8px 14px -8px #0008}.stick{display:block}
+/* share tray beside the card, like Shorts and Reels; notes pop up under it */
+.stick .acts{position:absolute;top:10px;bottom:12px;right:max(8px,calc((50vw - clamp(150px,36svh,300px)*.4)/2 - 24px));flex-direction:column;gap:clamp(5px,1.6svh,14px)}.acts .ico{width:48px;height:48px;min-height:0}.acts .ico svg{width:25px;height:25px}
+.stick #say{position:absolute;top:calc(100% + 8px);left:16px;right:16px;width:fit-content;max-width:calc(100% - 32px);margin:auto;min-height:0;padding:10px 16px;border-radius:12px;background:#fff;color:var(--ink);font-weight:600;line-height:1.35;box-shadow:0 6px 24px #0007}.stick #say:empty{padding:0;box-shadow:none}
+@media(max-height:480px){.acts .ico{width:44px;height:44px}}
+.stick #pic{width:auto;height:clamp(150px,36svh,300px);aspect-ratio:4/5;margin:auto;border-radius:10px}}
 .panel{background:var(--panel);color:var(--ink);border-radius:16px;padding:20px;display:grid;gap:16px}
 label,legend{font-weight:600;display:block;padding:0}
 input,textarea,select{width:100%;margin-top:4px;font:16px/1.45 Mukta,sans-serif;padding:11px 12px;min-height:46px;border:1.5px solid #1d243366;border-radius:10px;background:#fff;color:var(--ink)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}#lang{height:46px;min-height:44px;min-width:128px;padding:8px 14px;gap:8px;font-size:16px}#lang svg{width:22px;height:22px;flex:none}
+/* message heading with its switch button */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}#next{min-height:44px;padding:8px 16px;gap:8px;font-size:16px;border-radius:22px}#next svg{width:20px;height:20px}
+/* compact form */
+#f{gap:12px;padding:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#f input,#f select{min-height:44px;height:46px;margin-top:2px;padding:8px 12px}#f textarea{margin-top:0;padding:8px 12px;min-height:0;display:block}
 fieldset{border:0;margin:0;padding:0}
-.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:8px}
-.looks button{padding:8px 4px;font-size:15px}.looks [aria-pressed=true]{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ink)}
-.acts{display:flex;justify-content:center;gap:20px}.pv{display:grid;gap:14px}
+.looks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+.looks button{min-height:44px;padding:4px;font-size:clamp(12.5px,3.4vw,15px);line-height:1.15}.looks [aria-pressed=true]{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ink)}
+.acts{display:flex;justify-content:center;gap:20px}.pv,.stick{display:grid;gap:14px}
 #pic{width:100%;display:block;border-radius:14px;box-shadow:0 14px 40px #0006}
 #say{min-height:1.5em;margin:0;text-align:center;overflow-wrap:anywhere}
 #people{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -62,27 +72,29 @@ fieldset{border:0;margin:0;padding:0}
 </style></head><body>
 
 <main id="make" hidden>
- <header><h1>New Year cards</h1><p>Fill in one person, check the card, then send it. Change the name and do the next one.</p></header>
+ <header><h1>New Year cards</h1></header>
  <div class="cols">
   <form class="panel" id="f">
-   <label>Their name<input id="name" maxlength="40" autocomplete="off" placeholder="Rahul"></label>
+   <div class="pair">
+    <label>Their name<input id="name" maxlength="40" autocomplete="off" placeholder="Rahul"></label>
+    <label>From<input id="from" maxlength="40" placeholder="Your name"></label>
+   </div>
    <div class="two">
     <label>Who are they?<select id="rel"><option value="friend">Friend</option><option value="family">Family</option><option value="elder">Elder</option><option value="partner">Husband or wife</option><option value="work">Colleague</option><option value="viewer">Subscriber</option></select></label>
-    <label>Language<select id="lang"><option value="hi">Hinglish</option><option value="en">English</option></select></label>
+    <button type="button" id="lang" class="alt" value="hi" aria-label="Language: Hinglish. Switch to English" title="Switch language"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span id="langt">Hinglish</span></button>
    </div>
-   <label>Message<textarea id="msg" rows="4" maxlength="240"></textarea></label>
-   <button type="button" id="next" class="alt">Show another message</button>
-   <label>From<input id="from" maxlength="40"></label>
-   <fieldset><legend>Card look</legend><div class="looks" id="looks"></div></fieldset>
+   <div><div class="top"><label for="msg">Message</label><button type="button" id="next" class="alt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0 0 14.3 4l2.7-2.5M21 20v-5.5h-5.5"/></svg>Change message</button></div>
+   <textarea id="msg" rows="3" maxlength="240"></textarea></div>
+   <fieldset><legend>Card template</legend><div class="looks" id="looks"></div></fieldset>
   </form>
   <section class="pv" aria-label="Card preview">
-   <div class="stick"><img id="pic" alt=""></div>
+   <div class="stick"><img id="pic" alt="">
    <div class="acts">
     <button id="wa" class="ico" aria-label="Send link on WhatsApp" title="Send link on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
     <button id="img" class="alt ico" aria-label="Share or save as image" title="Share or save as image"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
     <button id="copy" class="alt ico" aria-label="Copy link" title="Copy link"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.8 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></button>
    </div>
-   <p id="say" role="status"></p>
+   <p id="say" role="status"></p></div>
   </section>
  </div>
  <section class="panel" id="saved" hidden><h2>Cards you made</h2><ul id="people"></ul></section>
@@ -96,7 +108,7 @@ fieldset{border:0;margin:0;padding:0}
   <svg class="flap" id="flap" viewBox="0 0 340 220"><path d="M0 10Q2 0 12 0h316q10 0 12 10L186 128q-16 12-32 0z" fill="#ffe9c2" stroke="#d9b97c" stroke-width="2"/></svg>
   <svg class="seal l" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#b3263a"/><circle cx="32" cy="32" r="25" fill="none" stroke="#e0707c" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-size="21" fill="#fff6e6" font-family="Yatra One,serif">2027</text></svg><svg class="seal r" viewBox="0 0 64 64"><circle cx="32" cy="32" r="32" fill="#b3263a"/><circle cx="32" cy="32" r="25" fill="none" stroke="#e0707c" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-size="21" fill="#fff6e6" font-family="Yatra One,serif">2027</text></svg></span><span id="envt"></span></button>
  <div id="gift" tabindex="-1" hidden><img id="still" alt=""></div>
- <a id="own2" hidden>Make a card for someone else</a>
+ <a id="own2" hidden>Create your New Year card</a>
 </main>
 <canvas id="fx"></canvas>
 
@@ -426,14 +438,14 @@ function boom(){
 function maker(){
  $('make').hidden=false;let look='glam',canvas,timer,list=[],touched=false;
  try{list=JSON.parse(localStorage.ny27||'[]')}catch{}
- const say=t=>$('say').textContent=t,store=()=>{try{localStorage.ny27=JSON.stringify(list)}catch{}};
+ let hush;const say=t=>{$('say').textContent=t;clearTimeout(hush);if(t&&!t.startsWith('http')&&matchMedia('(max-width:819px)').matches)hush=setTimeout(()=>$('say').textContent='',6000)},store=()=>{try{localStorage.ny27=JSON.stringify(list)}catch{}};
  const get=()=>({name:$('name').value.trim(),own:'',msg:$('msg').value.trim(),from:$('from').value.trim(),look});
  const paint=()=>{const d=get();canvas=draw(d);$('pic').src=canvas.toDataURL('image/jpeg',.9);$('pic').alt=alt(d);for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.k===look)};
  const later=()=>{clearTimeout(timer);timer=setTimeout(paint,180)};
  const stock=t=>Object.values(TEXT).some(o=>Object.values(o).flat().includes(t));let mine='';
  const fill=()=>{$('msg').value=TEXT[$('lang').value][$('rel').value][0];touched=false;later()};
  /* a message the visitor typed joins the rotation, so it is never lost */
- $('next').onclick=()=>{const m=$('msg').value;if(m.trim()&&!stock(m))mine=m;const o=[...TEXT[$('lang').value][$('rel').value],...(mine?[mine]:[])];$('msg').value=o[(o.indexOf(m)+1)%o.length];touched=$('msg').value===mine;later()};
+ $('next').onclick=()=>{if(!calm.matches)$('next').firstElementChild.animate({transform:['none','rotate(360deg)']},{duration:450,easing:'ease-out'});const m=$('msg').value;if(m.trim()&&!stock(m))mine=m;const o=[...TEXT[$('lang').value][$('rel').value],...(mine?[mine]:[])];$('msg').value=o[(o.indexOf(m)+1)%o.length];touched=$('msg').value===mine;later()};
  for(const k in LOOKS){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=LOOKS[k].n;b.style.background=LOOKS[k].b;b.onclick=()=>{look=k;paint()};$('looks').append(b)}
  const link=d=>home+'#'+enc(d);
  const keep=d=>{list=[d,...list.filter(x=>x.name.toLowerCase()!==d.name.toLowerCase())];store();rows()};
@@ -446,7 +458,8 @@ function maker(){
   mk(d.name,'alt nm',()=>{for(const k of['name','msg','from'])$(k).value=d[k];look=d.look;touched=true;paint();scrollTo(0,0)},'Edit card for '+d.name);
   mk('Send','',()=>{const wait=unsigned(d);if(!wait)send(d);if(wait||!online)$('say').scrollIntoView({block:'center'})},'Send to '+d.name);mk('Remove','alt',()=>{list=list.filter(x=>x!==d);store();rows()},'Remove '+d.name);return li}))}
  $('f').onsubmit=e=>e.preventDefault();$('f').addEventListener('input',e=>{if(e.target.id==='msg')touched=true;later()});
- $('rel').onchange=$('lang').onchange=()=>{if(!touched)fill();else if(stock($('msg').value))fill();else say('Your own message was kept.')};
+ const words=$('rel').onchange=()=>{if(!touched)fill();else if(stock($('msg').value))fill();else say('Your own message was kept.')};
+ $('lang').onclick=()=>{const b=$('lang'),en=b.value==='hi',N=['Hinglish','English'];b.value=en?'en':'hi';$('langt').textContent=N[+en];b.setAttribute('aria-label',`Language: ${N[+en]}. Switch to ${N[+!en]}`);words()};
  $('wa').onclick=()=>{const d=check();if(d)send(d)};
  $('copy').onclick=async()=>{const d=check();if(!d)return;if(!online)return say('Links work after you put this page online. Until then, share the card as an image.');try{await navigator.clipboard.writeText(link(d));say('Link copied.')}catch{say(link(d))}};
  $('img').onclick=()=>{const d=check();if(!d)return;clearTimeout(timer);paint();
