@@ -33,6 +33,7 @@ button.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #1d2433
 /* share tray beside the card, like Shorts and Reels; notes pop up under it */
 .stick .acts{position:absolute;top:10px;bottom:12px;right:max(8px,calc((50vw - clamp(150px,36svh,300px)*.4)/2 - 24px));flex-direction:column;gap:clamp(5px,1.6svh,14px)}.acts .ico{width:48px;height:48px;min-height:0}.acts .ico svg{width:25px;height:25px}
 .stick #say{position:absolute;top:calc(100% + 8px);left:16px;right:16px;width:fit-content;max-width:calc(100% - 32px);margin:auto;min-height:0;padding:10px 16px;border-radius:12px;background:#fff;color:var(--ink);font-weight:600;line-height:1.35;box-shadow:0 6px 24px #0007}.stick #say:empty{padding:0;box-shadow:none}
+#swap{position:absolute;top:0;bottom:0;margin:auto;height:fit-content;left:max(2px,calc((50vw - clamp(150px,36svh,300px)*.4)/2 - 30px));width:60px;min-height:0;padding:0;display:grid;justify-items:center;gap:5px;background:none;box-shadow:none;color:#fff}#swap b{font-size:13px;font-weight:600;line-height:1.2}#swap i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--ink)}#swap svg{width:26px;height:26px}
 @media(max-height:480px){.acts .ico{width:44px;height:44px}}
 .stick #pic{width:auto;height:clamp(150px,36svh,300px);aspect-ratio:4/5;margin:auto;border-radius:10px}}
 .panel{background:var(--panel);color:var(--ink);border-radius:16px;padding:20px;display:grid;gap:16px}
@@ -44,7 +45,8 @@ input,textarea,select{width:100%;margin-top:4px;font:16px/1.45 Mukta,sans-serif;
 /* compact form */
 #f{gap:12px;padding:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #f input,#f select{min-height:44px;height:46px;margin-top:2px;padding:8px 12px}#f textarea{margin-top:0;padding:8px 12px;min-height:0;display:block}
-fieldset{border:0;margin:0;padding:0}
+fieldset{border:0;margin:0;padding:0}legend span{font-weight:400;font-size:15px}@media(min-width:820px){#swap{display:none}}
+#hand{position:absolute;left:50%;top:calc(100% - 20px);margin-left:-15px;width:40px;font:36px/1 sans-serif;pointer-events:none;z-index:3;opacity:0;filter:drop-shadow(0 2px 3px #0009)}.looks button{position:relative}
 .looks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
 .looks button{min-height:44px;padding:4px;font-size:clamp(12.5px,3.4vw,15px);line-height:1.15}.looks [aria-pressed=true]{box-shadow:0 0 0 3px var(--panel),0 0 0 6px var(--ink)}
 .acts{display:flex;justify-content:center;gap:20px}.pv,.stick{display:grid;gap:14px}
@@ -86,10 +88,10 @@ fieldset{border:0;margin:0;padding:0}
    </div>
    <div><div class="top"><label for="msg" id="own">Message<span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/></svg>Write your own</span></label><button type="button" id="next" class="alt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0 0 14.3 4l2.7-2.5M21 20v-5.5h-5.5"/></svg>Change message</button></div>
    <textarea id="msg" rows="3" maxlength="240" placeholder="Write your own message"></textarea></div>
-   <fieldset><legend>Card template</legend><div class="looks" id="looks"></div></fieldset>
+   <fieldset><legend>Card template <span>· tap to change</span></legend><div class="looks" id="looks"></div></fieldset>
   </form>
   <section class="pv" aria-label="Card preview">
-   <div class="stick"><img id="pic" alt="">
+   <div class="stick"><img id="pic" alt=""><button type="button" id="swap" title="Change template"><b>Template</b><i><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1a1.6 1.6 0 0 1 1.6-1.7h2c3 0 5.6-2.5 5.6-5.6C22 6 17.5 2 12 2z"/><path stroke-width="3" d="M6.5 12.5h0M8.5 7.5h0M13.5 6.5h0M17.5 10.5h0"/></svg></i></button>
    <div class="acts">
     <button id="wa" class="ico" aria-label="Send link on WhatsApp" title="Send link on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
     <button id="img" class="alt ico" aria-label="Share or save as image" title="Share or save as image"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
@@ -590,7 +592,9 @@ function maker(){
  try{list=JSON.parse(localStorage.ny27||'[]')}catch{}
  let hush;const say=t=>{$('say').textContent=t;clearTimeout(hush);if(t&&!t.startsWith('http')&&matchMedia('(max-width:819px)').matches)hush=setTimeout(()=>$('say').textContent='',6000)},store=()=>{try{localStorage.ny27=JSON.stringify(list)}catch{}};
  const get=()=>({name:$('name').value.trim(),own:'',msg:$('msg').value.trim(),from:$('from').value.trim(),look});
- const paint=()=>{const d=get();canvas=draw(d);$('pic').src=canvas.toDataURL('image/jpeg',.9);$('pic').alt=alt(d);for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.k===look)};
+ const paint=()=>{const d=get();canvas=draw(d);$('pic').src=canvas.toDataURL('image/jpeg',.9);$('pic').alt=alt(d);for(const b of $('looks').children)b.setAttribute('aria-pressed',b.dataset.k===look);$('swap').setAttribute('aria-label','Change template. Now: '+LOOKS[look].n)};
+ let chosen=false;try{chosen=localStorage.ny27look==='1'}catch{}
+ const pick=k=>{look=k;chosen=true;try{localStorage.ny27look='1'}catch{}$('hand')?.remove();paint()};
  const later=()=>{clearTimeout(timer);timer=setTimeout(paint,180)};
  const stock=t=>Object.values(TEXT).some(o=>Object.values(o).flat().includes(t));let mine='';
  const fill=()=>{$('msg').value=TEXT[$('lang').value][$('rel').value][0];touched=false;later()};
@@ -598,7 +602,13 @@ function maker(){
  $('next').onclick=()=>{if(!calm.matches)$('next').firstElementChild.animate({transform:['none','rotate(360deg)']},{duration:450,easing:'ease-out'});const m=$('msg').value;if(m.trim()&&!stock(m))mine=m;const o=[...TEXT[$('lang').value][$('rel').value],...(mine?[mine]:[])];$('msg').value=o[(o.indexOf(m)+1)%o.length];touched=$('msg').value===mine;later()};
  /* a ready message is selected, so typing replaces it; their own words are left alone */
  $('own').onclick=e=>{e.preventDefault();const m=$('msg');m.focus();if(stock(m.value))m.select();else m.setSelectionRange(m.value.length,m.value.length)};
- for(const k in LOOKS){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=LOOKS[k].n;b.style.background=LOOKS[k].b;b.onclick=()=>{look=k;paint()};$('looks').append(b)}
+ for(const k in LOOKS){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=LOOKS[k].n;b.style.background=LOOKS[k].b;b.onclick=()=>pick(k);$('looks').append(b)}
+ $('swap').onclick=()=>pick(ORDER[(ORDER.indexOf(look)+1)%ORDER.length]);
+ /* a hand taps the template button until they have changed a template once */
+ const point=()=>{if(chosen||calm.matches||$('hand'))return;const at=matchMedia('(max-width:819px)').matches?$('swap'):$('looks').children[1],h=document.createElement('span'),o={duration:1150,iterations:4,easing:'ease-in-out'};h.id='hand';h.textContent='👆';h.ariaHidden='true';at.append(h);
+  h.animate([{opacity:0,transform:'translateY(16px)'},{opacity:1,transform:'translateY(12px)',offset:.25},{opacity:1,transform:'none',offset:.5},{opacity:1,transform:'translateY(12px)',offset:.75},{opacity:0,transform:'translateY(16px)'}],o).onfinish=()=>h.remove();
+  (at.querySelector('i')||at).animate([{transform:'none',offset:.42},{transform:'scale(.9)',offset:.52},{transform:'none',offset:.66}],o)};
+ setTimeout(point,1500);setTimeout(point,16000);
  const link=d=>home+'#'+enc(d);
  const keep=d=>{list=[d,...list.filter(x=>x.name.toLowerCase()!==d.name.toLowerCase())];store();rows()};
  let asked=false; /* one reminder, then they can go on without a name */
