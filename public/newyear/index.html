@@ -40,7 +40,7 @@ label,legend{font-weight:600;display:block;padding:0}
 input,textarea,select{width:100%;margin-top:4px;font:16px/1.45 Mukta,sans-serif;padding:11px 12px;min-height:46px;border:1.5px solid #1d243366;border-radius:10px;background:#fff;color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}#lang{height:46px;min-height:44px;min-width:128px;padding:8px 14px;gap:8px;font-size:16px}#lang svg{width:22px;height:22px;flex:none}
 /* message heading with its switch button */
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}#next{min-height:44px;padding:8px 16px;gap:8px;font-size:16px;border-radius:22px}#next svg{width:20px;height:20px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}#own{cursor:pointer;line-height:1.3}#own span{white-space:nowrap;display:flex;align-items:center;gap:5px;font-weight:400;font-size:15px;color:var(--red);text-decoration:underline;text-underline-offset:3px}#own svg{width:15px;height:15px;flex:none}#next{flex:none;min-height:44px;padding:8px 14px;gap:8px;font-size:16px;border-radius:22px}@media(max-width:350px){#own svg{display:none}#next{padding:8px 9px;gap:5px;font-size:15px}}#next svg{width:20px;height:20px}
 /* compact form */
 #f{gap:12px;padding:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 #f input,#f select{min-height:44px;height:46px;margin-top:2px;padding:8px 12px}#f textarea{margin-top:0;padding:8px 12px;min-height:0;display:block}
@@ -68,6 +68,7 @@ fieldset{border:0;margin:0;padding:0}
 #gift>*{position:absolute;inset:0;width:100%;height:100%}#gift canvas{pointer-events:none}
 #fx{position:fixed;z-index:3;inset:0;width:100%;height:100%;pointer-events:none}
 #open a{color:#fff6e6}
+#mute{position:fixed;z-index:4;top:12px;right:12px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:#0007;color:#fff6e6}#mute svg{width:23px;height:23px}#mute[aria-pressed=true] .on,#mute[aria-pressed=false] .off{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 
@@ -83,8 +84,8 @@ fieldset{border:0;margin:0;padding:0}
     <label>Who are they?<select id="rel"><option value="friend">Friend</option><option value="family">Family</option><option value="elder">Elder</option><option value="partner">Husband or wife</option><option value="work">Colleague</option><option value="viewer">Subscriber</option></select></label>
     <button type="button" id="lang" class="alt" value="hi" aria-label="Language: Hinglish. Switch to English" title="Switch language"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg><span id="langt">Hinglish</span></button>
    </div>
-   <div><div class="top"><label for="msg">Message</label><button type="button" id="next" class="alt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0 0 14.3 4l2.7-2.5M21 20v-5.5h-5.5"/></svg>Change message</button></div>
-   <textarea id="msg" rows="3" maxlength="240"></textarea></div>
+   <div><div class="top"><label for="msg" id="own">Message<span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19z"/></svg>Write your own</span></label><button type="button" id="next" class="alt"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M3 4v5.5h5.5M4 13a8 8 0 0 0 14.3 4l2.7-2.5M21 20v-5.5h-5.5"/></svg>Change message</button></div>
+   <textarea id="msg" rows="3" maxlength="240" placeholder="Write your own message"></textarea></div>
    <fieldset><legend>Card template</legend><div class="looks" id="looks"></div></fieldset>
   </form>
   <section class="pv" aria-label="Card preview">
@@ -101,6 +102,7 @@ fieldset{border:0;margin:0;padding:0}
 </main>
 
 <main id="open" hidden>
+ <button id="mute" aria-label="Mute music" title="Music on or off" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="currentColor"/><path class="on" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="off" d="m22 9-6 6M16 9l6 6"/></svg></button>
  <button id="env"><span class="ev" id="ev" aria-hidden="true">
   <svg viewBox="0 0 340 220"><rect width="340" height="220" rx="12" fill="#dfc391"/></svg>
   <span class="slot"><img id="mini" alt="" hidden></span>
@@ -124,66 +126,186 @@ const LOOKS={
  night:{n:'Fireworks',sky:['#07152f','#10294f','#1f5f78','#49a19a'],num:'#ffd257',r:['#2a6f80','#174a63','#0d2c49','#06162c'],b:'#10294f'},
  gold:{n:'Marigold',sky:['#6d1030','#9c1c36','#e2662a','#ffbd3f'],num:'#fff1c9',r:['#c4452f','#8f2433','#5d142d','#360a20'],b:'#9c1c36'}};
 const TEXT={
- hi:{friend:['Naya saal, nayi kahaniyan, wahi purani yaari. 2027 mein milte hain, aur is baar plan cancel nahi hoga!',
-  'Chai wahi, adda wahi, bas saal naya. 2027 mein bhi apni yaari aise hi chalti rahe!',
-  'Resolution chahe toot jaaye, dosti nahi tootni chahiye. Naya saal mubarak, yaar!',
-  'Bag pack rakhna, 2027 mein bahut saari sadkein hamara intezaar kar rahi hain.',
-  'Jitni hansi 2026 mein baanti, usse double 2027 mein. Naya saal mubarak ho!'],
- family:['Naye saal mein ghar khushiyon se bhara rahe, sab swasth rahein aur hum aur zyada waqt saath bitayein.',
-  'Ghar ki hansi, maa ke haath ka khana aur sabka saath. 2027 mein bas yahi sab dher saara mile.',
-  'Door rahein ya paas, dil hamesha ghar par hi rehta hai. Aap sabko naya saal mubarak!',
-  'Is saal ek family trip pakki! Tab tak sabko dher saara pyaar aur naye saal ki badhai.',
-  'Har subah sukoon ho aur har shaam saath ho. Hamare parivar ko naya saal mubarak.'],
- elder:['Naye saal ki hardik shubhkamnayein. Aap hamesha swasth aur khush rahein. Apna aashirwad banaye rakhiye.',
-  'Aapka aashirwad hi hamari sabse badi taakat hai. Naya saal aapke liye achhi sehat aur sukoon laye.',
-  'Aapki seekh har raaste par kaam aati hai. Aapko naye saal ki dher saari shubhkamnayein.',
-  'Naye saal mein aapke chehre par hamesha muskaan rahe aur ghar mein raunak. Sadar pranam.',
-  'Ishwar aapko lambi umar aur achhi sehat dein. Nav varsh ki hardik shubhkamnayein.'],
- partner:['Har safar tumhare saath behtar lagta hai. 2027 ke har din mein tumhara saath chahiye.',
-  'Manzil koi bhi ho, saath tumhara ho toh safar khoobsurat hai. Naya saal mubarak, humsafar!',
-  'Ek aur saal, wahi haath, wahi saath. 2027 ka har pal tumhare naam.',
-  'Subah ki chai se raat ki baaton tak, mera har din tumse khaas hai. Naya saal mubarak!',
-  'Naye saal ka bas ek hi plan hai: tum, main aur dher saari yaadein.'],
- work:['2026 mein saath kaam karke bahut accha laga. Naya saal aapke liye growth, sukoon aur achhi chhuttiyan laye!',
-  'Deadlines kam, chhuttiyan zyada! Aapko aur aapke parivar ko naya saal mubarak.',
-  'Aapke saath kaam karna hamesha aasan lagta hai. 2027 mein aapko nayi safalta mile.',
-  'Naya saal, naye project aur wahi shandar team. Aapko 2027 ki hardik shubhkamnayein!',
-  'Aapki mehnat 2027 mein aur bhi rang laye. Naye saal ki bahut bahut badhai.'],
- viewer:['Is safar mein saath dene ke liye dil se shukriya. 2027 mein nayi sadkein, naye pahad aur nayi kahaniyan!',
-  'Aapke har like, comment aur share ne himmat di. 2027 ka safar bhi saath mein karenge!',
-  'Camera hamara, hausla aapka. Is parivar ka hissa banne ke liye shukriya. Naya saal mubarak!',
-  'Aap dekhte hain, isliye safar chalta rehta hai. 2027 mein milte hain ek naye raaste par!',
-  'Aap sirf subscriber nahi, humsafar hain. Aapko aur aapke parivar ko naya saal mubarak.']},
- en:{friend:['New year, new stories, same old friendship. Let us actually make the plans happen in 2027!',
-  'Same jokes, same chai, brand new year. So glad I get to do 2027 with you!',
-  'May your 2027 have more road trips and fewer cancelled plans. Happy New Year, my friend!',
-  'Resolutions may not last till February, but this friendship will. Happy New Year!',
-  'Thank you for every laugh in 2026. Keep a bag packed, 2027 is calling!'],
- family:['Wishing our home a year full of good health, laughter and more time together.',
-  'Wherever the road takes us, home is where all of you are. Happy New Year!',
-  'May 2027 bring us longer dinners, louder laughter and one big family trip.',
-  'Thank you for being my safe place all year. Wishing us health, peace and happy days ahead.',
-  'New calendar, same wonderful people. So lucky to call you my family.'],
- elder:['Warm wishes for the new year. May you stay healthy and happy, and may your blessings always be with us.',
-  'Your blessings have carried me through every road. Wishing you good health and peace in 2027.',
-  'Thank you for your wisdom, patience and love. May the new year be gentle and kind to you.',
-  'May every morning of 2027 bring you comfort, good health and a reason to smile.',
-  'With respect and gratitude, I wish you a peaceful and joyful new year.'],
- partner:['Every journey is better with you. Here is to every single day of 2027, together.',
-  'Any road, any weather, as long as you are next to me. Happy New Year, my love.',
-  'Another year of us is my favourite kind of new year. Here is to 2027!',
-  'You are my best adventure and my way home. Happy New Year, my love.',
-  'My only plan for 2027: more slow mornings, long drives and you.'],
- work:['It was great working with you in 2026. Wishing you growth, calm days and proper holidays in the new year!',
-  'Fewer deadlines, more holidays! Wishing you and your family a very happy 2027.',
-  'Thank you for making the hard days easier. Wishing you success and balance in the new year.',
-  'New year, new projects, same great team. Looking forward to working with you in 2027!',
-  'May your hard work take you exactly where you want to go in 2027. Happy New Year!'],
- viewer:['Thank you for being part of this journey. New roads, new mountains and new stories are coming in 2027!',
-  'Every like, comment and share kept this journey moving. Let us travel through 2027 together!',
-  'You watched, you cheered, you stayed. Thank you, and see you on a new road in 2027!',
-  'The camera is ours, but the courage came from you. Happy New Year to you and your family!',
-  'You are not just a subscriber, you are a fellow traveller. Happy New Year!']}};
+ hi:{friend:['Naya saal mubarak ho, dost! 2027 mein teri har khwahish poori ho aur chehre par hamesha muskaan rahe. 🎉',
+  'Chai wahi, adda wahi, bas saal naya. 2027 mein bhi apni yaari aise hi chalti rahe! 🥳',
+  'Resolution chahe toot jaaye, dosti nahi tootni chahiye. Naya saal mubarak, yaar! 🥳',
+  'Jitni hansi 2026 mein baanti, usse double 2027 mein. Naya saal mubarak ho! 🥳',
+  'Naya saal tere liye dher saari khushiyan, achhi sehat aur kamyabi laye. Happy New Year, dost! 🎉',
+  'Purane gham bhool ja, nayi khushiyon ko gale laga. Naya saal mubarak, yaar! 🎉',
+  'Dost wahi jo har saal saath rahe. Happy New Year, mere yaar! 🥳',
+  'Naye saal mein tera har din khushiyon bhara ho aur har sapna sach ho. 🎉',
+  'Jo sapne 2026 mein adhoore rahe, woh 2027 mein poore hon. Naya saal mubarak! 🎉',
+  'Har mushkil mein tera saath mila, har khushi mein tera shor. 2027 mein bhi aisa hi rahe! 🥳',
+  'Saal badalte rahenge, par apni dosti kabhi nahi badlegi. Happy New Year! 🎉',
+  'Tension chhod, muskura aur naye saal ka swagat kar. Happy New Year, dost! 🥳',
+  'Tere jaisa dost mila, yahi sabse badi khushi hai. Naya saal mubarak ho! 🎉',
+  '2027 tere liye naye mauke, nayi khushiyan aur badi kamyabi laye. 🎉',
+  'Aaj raat party, kal se nayi shuruaat. Happy New Year, yaar! 🥳'],
+ family:['Naye saal mein ghar khushiyon se bhara rahe, sab swasth rahein aur hum aur zyada waqt saath bitayein. 🎉',
+  'Ghar ki hansi, maa ke haath ka khana aur sabka saath. 2027 mein bas yahi sab dher saara mile. 🎉',
+  'Door rahein ya paas, dil hamesha ghar par hi rehta hai. Aap sabko naya saal mubarak! 🥳',
+  'Aap sabko naye saal ki dher saari shubhkamnayein. Hamara parivar hamesha saath aur khush rahe. 🎉',
+  'Har subah sukoon ho aur har shaam saath ho. Hamare parivar ko naya saal mubarak. 🎉',
+  'Naye saal mein ghar mein sukh, shanti aur samriddhi bani rahe. Sabko Happy New Year! 🎉',
+  'Badon ka aashirwad aur chhoton ka pyaar, 2027 mein yeh saath hamesha bana rahe. 🎉',
+  'Ghar wahi jahan sab saath hansein. Naye saal mein yeh hansi kabhi kam na ho. 🎉',
+  'Aap sabka saath ho toh har din tyohaar hai. Naye saal ki dher saari badhai! 🎉',
+  'Naye saal mein ghar mein mithai bhi ho, masti bhi aur sabki sehat bhi achhi rahe. 🥳',
+  'Jo khushi parivar ke saath hai, woh kahin aur nahi. Happy New Year, sabko pyaar! 🎉',
+  'Rishton ki garmahat aur ghar ki raunak 2027 mein aur badhe. Naya saal mubarak! 🎉',
+  'Meri sabse badi khushi aap sab hain. Naya saal mubarak, meri pyaari family! 🥳',
+  '2027 ka har din hamare parivar ke liye khushiyan aur achhi sehat laye. 🎉',
+  'Naya saal, nayi umeedein aur wahi pyaar. Sabko naya saal mubarak ho! 🥳'],
+ elder:['Naye saal ki hardik shubhkamnayein. Aap hamesha swasth aur khush rahein. Apna aashirwad banaye rakhiye. 🎉',
+  'Aapka aashirwad hi hamari sabse badi taakat hai. Naya saal aapke liye achhi sehat aur sukoon laye. 🎉',
+  'Aapki seekh har kadam par kaam aati hai. Aapko naye saal ki dher saari shubhkamnayein. 🎉',
+  'Naye saal mein aapke chehre par hamesha muskaan rahe aur ghar mein raunak. Sadar pranam. 🎉',
+  'Ishwar aapko lambi umar aur achhi sehat dein. Nav varsh ki hardik shubhkamnayein. 🎉',
+  'Aapke aashirwad se hi har saal shubh hota hai. Naye saal ki hardik badhai. 🎉',
+  'Aapka haath sar par rahe, bas yahi chahiye. Nav varsh mangalmay ho. 🎉',
+  'Naya saal aapko sukoon bhari subah aur apnon se bhari shaam de. Sadar pranam. 🎉',
+  'Aapke anubhav aur pyaar ne humein bahut kuch sikhaya. 2027 aapke liye khushiyan laye. 🎉',
+  'Aap swasth rahein, muskurate rahein aur humein yun hi sikhate rahein. Naya saal mubarak. 🎉',
+  'Aapki kahaniyan aur aapka sneh hamari sabse badi daulat hain. Nav varsh ki shubhkamnayein. 🎉',
+  'Is saal aapke saath aur zyada waqt bitayenge, yeh vaada hai. Naye saal ki badhai! 🥳',
+  'Aapki dua se har mushkil aasan ho jaati hai. Aapko naya saal bahut bahut mubarak. 🎉',
+  'Naye saal mein aapke ghar sukh, shanti aur samriddhi bani rahe. Sadar pranam. 🎉',
+  'Aapke chehre ki muskaan hi hamara tyohaar hai. 2027 ki hardik shubhkamnayein! 🥳'],
+ partner:['Naya saal mubarak ho, jaan! Har din tumhare saath khaas lagta hai, 2027 mein bhi yahi saath chahiye. 🎉',
+  'Tum saath ho toh har pal khoobsurat hai. Naya saal mubarak ho, mere pyaar! 🥳',
+  'Ek aur saal, wahi haath, wahi saath. 2027 ka har pal tumhare naam. 🎉',
+  'Subah ki chai se raat ki baaton tak, mera har din tumse khaas hai. Naya saal mubarak! 🎉',
+  'Naye saal ka bas ek hi plan hai: tum, main aur dher saari yaadein. 🎉',
+  'Tumse milkar zindagi khaas ho gayi. 2027 bhi tumhare saath, aur har saal bhi. 🎉',
+  'Meri har khushi tumse hai. Naya saal mubarak, jaan! 🥳',
+  'Nok-jhonk bhi tumse, pyaar bhi tumse. Naya saal mubarak, meri duniya! 🥳',
+  'Naye saal mein hamara pyaar aur gehra ho aur hamara saath hamesha bana rahe. 🎉',
+  'Calendar badal gaya, par mera pasandida insaan ab bhi tum ho. Happy New Year! 🎉',
+  'Ghar wahi hai jahan tum ho. Happy New Year, meri zindagi! 🎉',
+  '2027 ka pehla wish tumhare naam, aur aakhri bhi. Naya saal mubarak, jaan! 🥳',
+  'Har mushkil din ke baad tumhari ek muskaan kaafi hai. Happy New Year, mere pyaar! 🎉',
+  'Har saal tumse thoda aur pyaar ho jaata hai. Happy New Year! 🥳',
+  'Zindagi ki sabse khoobsurat aadat ho tum. 2027 mein bhi yeh aadat nahi chhutegi! 🥳'],
+ work:['2026 mein saath kaam karke bahut achha laga. Naya saal aapke liye growth, sukoon aur khushiyan laye! 🥳',
+  'Deadlines kam, chhuttiyan zyada! Aapko aur aapke parivar ko naya saal mubarak. 🎉',
+  'Aapke saath kaam karna hamesha aasan lagta hai. 2027 mein aapko nayi safalta mile. 🎉',
+  'Naya saal, naye project aur wahi shandar team. Aapko 2027 ki hardik shubhkamnayein! 🎉',
+  'Aapki mehnat 2027 mein aur bhi rang laye. Naye saal ki bahut bahut badhai. 🎉',
+  'Aapko aur aapke parivar ko naye saal ki hardik shubhkamnayein. 🎉',
+  'Aap jaise saathi hon toh Monday bhi theek lagta hai. Naya saal mubarak! 🥳',
+  'Hum saath milkar har mushkil aasan karte hain. 2027 mein bhi yahi team spirit rahe! 🎉',
+  'Naya saal aapke career mein nayi oonchai aur ghar mein sukoon laye. 🎉',
+  'Aapse har din kuch naya seekhne ko milta hai. Naye saal ki hardik badhai! 🎉',
+  'Naya saal aapke liye tarakki, achhi sehat aur khushiyan laye. Happy New Year! 🥳',
+  '2026 ki mehnat ka phal 2027 mein mile. Aapko naya saal bahut bahut mubarak! 🎉',
+  'Kaam ke saath muskaan baantne ke liye shukriya. Naya saal aapke liye shubh ho! 🎉',
+  'Naye saal mein har kaam mein safalta mile aur har din achha guzre. 🎉',
+  'Achhi team se hi bade kaam hote hain. 2027 mein milkar kuch shandar karenge! 🥳'],
+ viewer:['Aapke pyaar aur saath ke liye dil se shukriya. Aapko aur aapke parivar ko naya saal mubarak! 🥳',
+  'Aapke har like, comment aur share ne himmat di. 2027 mein bhi aise hi saath bane rahiye! 🎉',
+  'Aapke bina yeh channel adhoora hai. Naya saal mubarak ho! 🥳',
+  'Aap hain toh hum hain. Naye saal ki dher saari shubhkamnayein! 🎉',
+  'Aap sirf subscriber nahi, hamara parivar hain. Aapko naya saal mubarak! 🥳',
+  'Har view ke peeche ek apna milta hai. Happy New Year aur dil se shukriya! 🎉',
+  'Aapke comments padhkar har thakaan utar jaati hai. Aapko naya saal mubarak! 🥳',
+  'Naya saal aapke liye khushiyan, achhi sehat aur kamyabi laye. Saath dene ke liye shukriya! 🎉',
+  'Camera hamara, hausla aapka. Is parivar ka hissa banne ke liye shukriya! 🎉',
+  'Ek subscribe se shuru hua rishta ab parivar ban gaya hai. Naya saal mubarak! 🎉',
+  'Aapka pyaar hi hamari sabse badi kamai hai. Happy New Year! 🥳',
+  '2026 mein itna pyaar dene ke liye shukriya. 2027 mein aur bhi achhe videos layenge! 🎉',
+  'Aapka support hi hamari taakat hai. Naye saal mein aapke sab sapne poore hon. 🎉',
+  'Naye saal mein aap hamesha muskurate rahein. Itna saath dene ke liye dhanyavaad! 🎉',
+  'Notification ki ghanti bajti rahe aur aapki khushiyan badhti rahein. Naya saal mubarak! 🥳']},
+ en:{friend:['Happy New Year, my friend! May 2027 bring you good health, happiness and lots of success. 🎉',
+  'New year, new stories, same old friendship. So happy to have you in my life! 🥳',
+  'Resolutions may not last till February, but this friendship will. Happy New Year! 🥳',
+  'Thank you for every laugh in 2026. Wishing you even more smiles in 2027! 🥳',
+  'May all your dreams come true this year. Happy New Year, dear friend! 🎉',
+  'Same jokes, same chai, brand new year. So glad to have you by my side in 2027! 🥳',
+  'You make ordinary days feel special. Happy New Year to a wonderful friend! 🎉',
+  'Some people come and go with the years. So glad you stayed. Happy New Year! 🎉',
+  'Leave the worries in 2026 and welcome 2027 with a big smile. Happy New Year! 🥳',
+  'You cheered for me when I forgot to. May 2027 cheer just as loudly for you. 🎉',
+  'Another year older, not one bit wiser, still the best team. Happy New Year! 🥳',
+  'Wishing you new hopes, new chances and a fresh start in 2027. 🎉',
+  'Good friends make good years. Thank you for making mine great. Happy 2027! 🎉',
+  'Cheers to our friendship and to a fantastic new year ahead! 🥳',
+  'May every day of 2027 bring you a new reason to be happy. 🎉'],
+ family:['Wishing our home a year full of good health, laughter and more time together. 🎉',
+  'Home is where all of you are. Happy New Year to my wonderful family! 🎉',
+  'May 2027 bring us longer dinners, louder laughter and many happy memories. 🎉',
+  'Thank you for being my safe place all year. Wishing us health, peace and happy days ahead. 🎉',
+  'New calendar, same wonderful people. So lucky to call you my family. 🎉',
+  'One family, many opinions, endless love. Happy New Year to all of us! 🥳',
+  'May our home stay noisy, our plates stay full and our hearts stay close in 2027. 🎉',
+  'No matter how the year goes, I know where I belong. Happy New Year, my dear family! 🎉',
+  'Happy New Year, family! May God bless us all with health, peace and happiness. 🎉',
+  'Everything good in me started at home. Wishing you all a beautiful new year. 🎉',
+  'May this year bring everyone home more often. Lots of love and a Happy New Year! 🎉',
+  'You are my first friends and my forever team. Happy New Year, family! 🥳',
+  'May 2027 fill our album with new photos and our home with familiar laughter. 🎉',
+  'Distance is only a number when the love is this strong. Happy New Year to you all! 🎉',
+  'This year, let us celebrate small things loudly and big things together! 🥳'],
+ elder:['Warm wishes for the new year. May you stay healthy and happy, and may your blessings always be with us. 🎉',
+  'Your blessings have carried me through every challenge. Wishing you good health and peace in 2027. 🎉',
+  'Thank you for your wisdom, patience and love. May the new year be gentle and kind to you. 🎉',
+  'May every morning of 2027 bring you comfort, good health and a reason to smile. 🎉',
+  'With respect and gratitude, I wish you a peaceful and joyful new year. 🎉',
+  'Your love is the warmest part of every year. Wishing you health and joy in 2027. 🎉',
+  'May the new year return to you all the kindness you have given us. 🎉',
+  'Thank you for every lesson and every prayer. Wishing you a blessed new year. 🎉',
+  'May your days be calm, your health be strong and your home be full of family. 🎉',
+  'Every year is brighter because you are in it. Happy New Year with love and respect. 🎉',
+  'Your stories are our treasure. May 2027 bring you many more happy ones to tell. 🎉',
+  'Wishing you warm sunshine, good company and peaceful days all through the new year. 🎉',
+  'We stand tall because you held our hands first. Wishing you a wonderful 2027. 🎉',
+  'May this year bring you restful nights, cheerful mornings and plenty of smiles. 🎉',
+  'With your blessings, every new beginning feels safe. Happy New Year! 🥳'],
+ partner:['Happy New Year, my love! Thank you for making every day of my life so special. 🥳',
+  'Life is beautiful because you are in it. Happy New Year, my love. 🎉',
+  'Another year of us is my favourite kind of new year. Here is to 2027! 🥳',
+  'You are my happiness and my home. Happy New Year, my love. 🎉',
+  'My only wish for 2027 is to spend every day of it with you. 🎉',
+  'Every year with you is better than the last. Here is to 2027 together! 🥳',
+  'You turned a busy year into a beautiful one. Happy New Year, my love! 🎉',
+  'Let us fill 2027 with love, laughter and beautiful memories together! 🥳',
+  'You are the best part of every plan I make. Happy New Year, my love! 🥳',
+  'New year, same heart, and it is still all yours. Happy 2027! 🎉',
+  'Thank you for being my calm on every stormy day. Here is to us in 2027. 🎉',
+  'Your smile is my favourite thing in the world. Happy New Year, my love! 🎉',
+  'I would choose you again this year and every year after. Happy New Year! 🎉',
+  'As the new year begins, I love you even more than before. 🎉',
+  'Here is to more love, more laughter and a lot more of us in 2027! 🥳'],
+ work:['It was great working with you in 2026. Wishing you growth, success and happiness in the new year! 🥳',
+  'Fewer deadlines, more holidays! Wishing you and your family a very happy 2027. 🎉',
+  'Thank you for making the hard days easier. Wishing you success and balance in the new year. 🎉',
+  'New year, new projects, same great team. Looking forward to working with you in 2027! 🎉',
+  'May your hard work bring you great success in 2027. Happy New Year! 🥳',
+  'Wishing you and your family good health, happiness and prosperity in 2027. 🎉',
+  'Working with you makes even Mondays better. Wishing you a wonderful 2027! 🥳',
+  'Thank you for your support all through 2026. May the new year reward your effort. 🎉',
+  'Wishing you new ideas, big wins and a brilliant year ahead! 🥳',
+  'Great work starts with great people like you. Happy New Year to you and your family! 🎉',
+  'May 2027 bring you new opportunities, new achievements and plenty to celebrate. 🎉',
+  'I learned a lot from working with you in 2026. Wishing you even more success ahead! 🎉',
+  'Happy New Year! May 2027 take your career to new heights. 🥳',
+  'Wishing you steady progress at work and real peace at home this new year. 🎉',
+  'One more year of teamwork done well. Let us make 2027 our best one yet! 🎉'],
+ viewer:['Thank you for all your love and support. Happy New Year to you and your family! 🥳',
+  'Every like, comment and share means a lot to us. Wishing you a very happy 2027! 🎉',
+  'You watched, you cheered, you stayed. Thank you, and Happy New Year! 🥳',
+  'This channel is nothing without you. Wishing you a wonderful new year! 🎉',
+  'You are not just a subscriber, you are family. Happy New Year! 🥳',
+  'Behind every view is a person like you. Thank you, and a very Happy New Year! 🎉',
+  'Your comments always make our day. Thank you, and have a great 2027! 🥳',
+  'May the new year bring you health, happiness and success. Thank you for being with us! 🎉',
+  'We are so grateful to have you with us. May all your dreams come true in 2027! 🎉',
+  'Your support is our biggest strength. Happy New Year! 🥳',
+  'Thank you for making 2026 so special. Let us make 2027 even better together! 🎉',
+  'You gave us your time, and that is the kindest gift. Wishing you a joyful 2027. 🎉',
+  'Thank you for believing in us. Wishing you a bright and happy 2027! 🎉',
+  'New year, new videos and the same big thank you for watching. Happy 2027! 🥳',
+  'Wishing you a year full of smiles. Thank you for being part of our family! 🎉']}};
 
 /* things that move, shared by the still card and the opened card */
 const SPOTS={city:[[82,112,98,'#ffc46b'],[1002,106,98,'#ff6fc0'],[1022,430,54,'#7db4ff'],[56,440,52,'#ff7d9c'],[170,880,90,'#ffc46b'],[925,870,95,'#c48bff']],
@@ -334,7 +456,7 @@ function draw(d,part){
  if(d.look==='night')car(g,720,1222,L.r[2]);else mv(()=>car(g,720,1222,L.r[2]))}
  /* words */
  tag('front');
- const wrap=(t,w)=>{const o=[];for(const p of t.split('\n')){let l='';for(let q of p.split(/\s+/)){while(g.measureText(q).width>w){let n=q.length;while(g.measureText(q.slice(0,n)).width>w)n--;if(l){o.push(l);l=''}o.push(q.slice(0,n));q=q.slice(n)}const m=l?l+' '+q:q;if(g.measureText(m).width>w){o.push(l);l=q}else l=m}if(l)o.push(l)}return o};
+ const wrap=(t,w)=>{const o=[];for(const p of t.split('\n')){let l='';for(let q of p.split(/\s+(?![🎉🥳]$)/u)){while(g.measureText(q).width>w){let n=q.length;while(g.measureText(q.slice(0,n)).width>w)n--;if(l){o.push(l);l=''}o.push(q.slice(0,n));q=q.slice(n)}const m=l?l+' '+q:q;if(g.measureText(m).width>w){o.push(l);l=q}else l=m}if(l)o.push(l)}return o};
  if(SCENE[d.look]){g.font='98px "Great Vibes",'+D;g.fillStyle=L.head||gilt(g,540,90,540,310);g.fillText('Happy New Year',540,160)}else{g.fillStyle='#fff6e6';g.font='600 46px '+B;g.fillText('Happy New Year',540,185)}
  const nm=d.name||'Dost';let z;
  if(L.tag){ /* the name sits on its own ribbon */
@@ -354,9 +476,16 @@ function draw(d,part){
  g.restore();return c}
 const alt=d=>`Happy New Year 2027, ${d.name||''}. ${d.own||''} ${d.msg||''}${d.from?' From '+d.from:''}`;
 const fonts=()=>Promise.race([Promise.all([document.fonts.load('40px "Yatra One"'),document.fonts.load('40px "Great Vibes"'),document.fonts.load('400 40px Mukta'),document.fonts.load('600 40px Mukta')]).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);
-const enc=d=>{let s='';for(const b of new TextEncoder().encode(JSON.stringify([d.name,d.own,d.msg,d.from,d.look])))s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
-const dec=h=>{try{const a=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));if(!Array.isArray(a))return null;const[name,own,msg,from,look]=a.map((v,i)=>String(v??'').slice(0,[40,140,240,40,9][i]));return{name,own,msg,from,look}}catch{return null}};
-const home=location.href.split('#')[0],online=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)&&window.top===window;
+/* A ready message travels as a 4-letter code, so links stay short; typed words travel in full.
+   Link: base64(name TAB from [TAB typed words]) . card number, then the code. Links already sent rely on both lists:
+   add new cards at the end of ORDER, and note that a sent card falls back to SPARE if its message is later reworded. */
+const ORDER=['glam','sunrise','city','snow','clock','dawn','night','gold'],SPARE='Naya saal mubarak ho! Happy New Year! 🎉',READY=Object.values(TEXT).flatMap(o=>Object.values(o).flat());
+const code=t=>{let h=0;for(const c of t)h=(h*31+c.codePointAt(0))%1679616;return h.toString(36).padStart(4,'0')};
+const b64=t=>{let s='';for(const b of new TextEncoder().encode(t))s+=String.fromCharCode(b);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},un64=h=>new TextDecoder().decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+const enc=d=>{if(d.own)return b64(JSON.stringify([d.name,d.own,d.msg,d.from,d.look]));const r=READY.includes(d.msg),f=[d.name,d.from].map(t=>t.replace(/\t/g,' '));return b64((r?f:[...f,d.msg]).join('\t'))+'.'+Math.max(0,ORDER.indexOf(d.look))+(r?code(d.msg):'')};
+const dec=h=>{try{const[p,k]=h.split('.');let a;if(k){if(!/^\d([0-9a-z]{4})?$/.test(k))return null;const[name,from,...m]=un64(p).split('\t');a=[name,'',k[1]?READY.find(t=>code(t)===k.slice(1))||SPARE:m.join('\t'),from,ORDER[k[0]]]}else a=JSON.parse(un64(p)); /* first, longer kind of link */
+ if(!Array.isArray(a))return null;const[name,own,msg,from,look]=a.map((v,i)=>String(v??'').slice(0,[40,140,240,40,9][i]));return{name,own,msg,from,look}}catch{return null}};
+const home=location.href.split(/[?#]/)[0],online=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname)&&window.top===window;
 
 /* the moving layer: each returns step(seconds since opening, seconds since last frame) */
 const HUSH=y=>y>335&&y<830?.35:1; /* quieter behind the message */
@@ -403,7 +532,28 @@ function alive(d,back,front){
  paint(0);
  return()=>{run();document.addEventListener('visibilitychange',run);calm.addEventListener('change',()=>{for(const e of[back,c,front])e.hidden=calm.matches;run()})}}
 
+/* "Auld Lang Syne" (traditional), played here as a soft music box, no files. Starts only after the envelope is tapped. */
+const TUNE=`C4 1|F4 1.5 E4 .5 F4 1 A4 1|G4 1.5 F4 .5 G4 1 A4 1|F4 1.5 F4 .5 A4 1 C5 1|D5 3 D5 1|C5 1.5 A4 .5 A4 1 F4 1|G4 1.5 F4 .5 G4 1 A4 1|F4 1.5 D4 .5 D4 1 C4 1|F4 3 D5 1
+|C5 1.5 A4 .5 A4 1 F4 1|G4 1.5 F4 .5 G4 1 D5 1|C5 1.5 A4 .5 A4 1 C5 1|D5 3 D5 1|C5 1.5 A4 .5 A4 1 F4 1|G4 1.5 F4 .5 G4 1 A4 1|F4 1.5 D4 .5 D4 1 C4 1|F4 4`;
+const CHORDS={F:['F2','C3','A3'],C:['C3','G3','A#3'],B:['A#2','F3','D4']},HARMONY='F C F B F C BC F F C F B F C BC F'.split(' ');
+const music=(()=>{
+ const AC=window.AudioContext||window.webkitAudioContext,BEAT=60/80,LEVEL=.6;let a,out,timer,list=[],end=0,off=false;try{off=localStorage.ny27mute==='1'}catch{}
+ const hz=n=>{const m=n.match(/^([A-G]#?)(\d)$/);return 440*2**((['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'].indexOf(m[1])-9)/12+ +m[2]-4)};
+ const note=(t,f,len,v,soft)=>{for(const[m,k,d]of soft?[[1,1,1]]:[[1,1,1],[2,.32,.6],[4,.07,.25]]){const o=a.createOscillator(),g=a.createGain(),e=t+len*d;o.type=soft?'triangle':'sine';o.frequency.value=f*m;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v*k,t+(soft?.35:.012));g.gain.exponentialRampToValueAtTime(.0001,e);o.connect(g).connect(out);o.start(t);o.stop(e+.02)}};
+ /* notes are handed over a little ahead of time, so nothing is late */
+ const feed=()=>{if(!a)return;while(list.length&&list[0][0]<a.currentTime+1.6)note(...list.shift());if(!list.length&&a.currentTime>end)clearInterval(timer)};
+ const start=wait=>{clearInterval(timer);list=[];const t0=a.currentTime+wait;let t=t0;
+  for(const q of TUNE.replace(/\|/g,' ').trim().split(/\s+/).reduce((r,x,i)=>(i%2?r[r.length-1].push(+x):r.push([x]),r),[])){list.push([t,hz(q[0]),Math.max(1.5,q[1]*BEAT+1.1),.26]);t+=q[1]*BEAT}
+  HARMONY.forEach((bar,i)=>[...bar].forEach((c,j)=>{const n=4/bar.length,at=t0+(1+i*4+j*n)*BEAT;CHORDS[c].forEach((x,k)=>list.push([at+k*.05,hz(x),n*BEAT+.7,.075,true]))}));
+  end=t+2;list.sort((x,y)=>x[0]-y[0]);timer=setInterval(feed,400);feed()};
+ return{get off(){return off},ok:!!AC,
+  play(){if(!AC||a)return;try{a=new AC;out=a.createGain();out.gain.value=off?0:LEVEL;const c=a.createDynamicsCompressor(),d=a.createDelay(1),w=a.createGain();d.delayTime.value=.27;w.gain.value=.24;out.connect(c);out.connect(d);d.connect(w);w.connect(d);w.connect(c);c.connect(a.destination);
+   a.resume();document.addEventListener('visibilitychange',()=>document.hidden?a.suspend():a.resume());start(1.3)}catch{a=null}},
+  mute(v){off=v;try{localStorage.ny27mute=v?'1':'0'}catch{}if(!a)return;out.gain.setTargetAtTime(v?0:LEVEL,a.currentTime,.08);if(!v&&a.currentTime>end)start(.15)}}})();
+
 function receive(d){
+ const mb=$('mute');mb.hidden=!music.ok;const mark=()=>mb.setAttribute('aria-pressed',music.off);mark();mb.onclick=()=>{music.mute(!music.off);mark()};
  if(!Object.hasOwn(LOOKS,d.look))d.look='dawn';
  $('open').hidden=false;document.body.style.background=LOOKS[d.look].b;
  $('envt').textContent=(d.name?d.name+', ':'')+'tap to open';
@@ -412,7 +562,7 @@ function receive(d){
  const show=()=>{$('gift').hidden=false;$('own2').href=home;$('own2').hidden=false;$('gift').focus({preventScroll:true})};
  const go=(e,k,ms,o)=>e.animate(k,{duration:ms,easing:'ease-in-out',fill:'forwards',...o}).finished;
  $('env').onclick=async()=>{
-  if(busy)return;busy=true;
+  if(busy)return;busy=true;music.play();
   if(calm.matches){await ready;$('env').hidden=true;return show()}
   const ev=$('ev'),[l,r]=ev.querySelectorAll('.seal');ev.getAnimations().forEach(a=>a.pause());go($('envt'),{opacity:0},250);
   /* seal breaks, flap opens, card slides out, card grows into place */
@@ -446,6 +596,8 @@ function maker(){
  const fill=()=>{$('msg').value=TEXT[$('lang').value][$('rel').value][0];touched=false;later()};
  /* a message the visitor typed joins the rotation, so it is never lost */
  $('next').onclick=()=>{if(!calm.matches)$('next').firstElementChild.animate({transform:['none','rotate(360deg)']},{duration:450,easing:'ease-out'});const m=$('msg').value;if(m.trim()&&!stock(m))mine=m;const o=[...TEXT[$('lang').value][$('rel').value],...(mine?[mine]:[])];$('msg').value=o[(o.indexOf(m)+1)%o.length];touched=$('msg').value===mine;later()};
+ /* a ready message is selected, so typing replaces it; their own words are left alone */
+ $('own').onclick=e=>{e.preventDefault();const m=$('msg');m.focus();if(stock(m.value))m.select();else m.setSelectionRange(m.value.length,m.value.length)};
  for(const k in LOOKS){const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=LOOKS[k].n;b.style.background=LOOKS[k].b;b.onclick=()=>{look=k;paint()};$('looks').append(b)}
  const link=d=>home+'#'+enc(d);
  const keep=d=>{list=[d,...list.filter(x=>x.name.toLowerCase()!==d.name.toLowerCase())];store();rows()};
@@ -453,7 +605,7 @@ function maker(){
  const unsigned=d=>{if(d.from||asked)return false;asked=true;say('“From” is empty, so they will not know who sent it. Add your name, or press again to go on without it.');return true};
  const check=()=>{const d=get();if(!d.name){say('Add their name first.');$('name').focus();return}if(unsigned(d))return;keep(d);return d};
  const send=d=>{if(!online)return say('Links work after you put this page online. Until then, share the card as an image.');
-  const u='https://wa.me/?text='+encodeURIComponent(`Happy New Year ${d.name}! I made this card for you: ${link(d)}`);if(!window.open(u,'_blank'))location.href=u};
+  const u='https://wa.me/?text='+encodeURIComponent(`Happy New Year ${d.name}! 🎉\n${link(d)}`);if(!window.open(u,'_blank'))location.href=u};
  function rows(){$('saved').hidden=!list.length;$('people').replaceChildren(...list.map(d=>{const li=document.createElement('li'),mk=(t,c,f,l)=>{const b=document.createElement('button');b.textContent=t;b.className=c;b.onclick=f;if(l)b.setAttribute('aria-label',l);li.append(b)};
   mk(d.name,'alt nm',()=>{for(const k of['name','msg','from'])$(k).value=d[k];look=d.look;touched=true;paint();scrollTo(0,0)},'Edit card for '+d.name);
   mk('Send','',()=>{const wait=unsigned(d);if(!wait)send(d);if(wait||!online)$('say').scrollIntoView({block:'center'})},'Send to '+d.name);mk('Remove','alt',()=>{list=list.filter(x=>x!==d);store();rows()},'Remove '+d.name);return li}))}
