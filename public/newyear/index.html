@@ -72,7 +72,17 @@ fieldset{border:0;margin:0;padding:0}legend span{font-weight:400;font-size:15px}
 #open a{color:#fff6e6}
 #mute{position:fixed;z-index:4;top:12px;right:12px;width:46px;height:46px;min-height:0;padding:0;border-radius:50%;background:#0007;color:#fff6e6}#mute svg{width:23px;height:23px}#mute[aria-pressed=true] .on,#mute[aria-pressed=false] .off{display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body>
+</style><script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  window.va('beforeSend', function (event) {
+    var isCard = location.hash.length > 1;
+    return Object.assign({}, event, {
+      url: location.origin + (isCard ? '/newyear/card' : '/newyear')
+    });
+  });
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head><body>
 
 <main id="make" hidden>
  <header><h1>New Year cards</h1></header>
